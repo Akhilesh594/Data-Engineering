@@ -342,7 +342,6 @@ errors. The [runbook](docs/RUNBOOK.md) covers diagnosis, restart and backups.
 
 This DE-01 documentation accompanies the complete project source, tests, setup,
 architecture, results, demo and reflection.
-No repository has been published or portal form submitted by this documentation update.
 
 
 ## Documentation precedence
