@@ -1,0 +1,21 @@
+{
+  "catalog_version": "1.0",
+  "kind": "custom_documentation_contract_not_metricflow",
+  "reviewed_on": "2026-11-17",
+  "currency": "BRL",
+  "base_model": "fact_sales_history",
+  "base_grain": ["order_id", "order_item_id"],
+  "eligibility": "order_status = 'delivered'",
+  "business_date": "DATE(order_purchase_at)",
+  "coverage": "full_loaded_history",
+  "metrics": [
+    {"id":"delivered_item_sales_brl","expression":"SUM(item_price)","output":"metrics_business_summary.revenue_brl","unit":"BRL","status":"implemented","exclusions":["freight","costs","refund_accounting"]},
+    {"id":"delivered_orders","expression":"COUNT(DISTINCT order_id)","output":"metrics_business_summary.order_count","unit":"orders","status":"implemented","additivity":"not_additive_across_overlapping_groups"},
+    {"id":"delivered_buyers","expression":"COUNT(DISTINCT customer_unique_id)","output":"metrics_business_summary.customer_count","unit":"buyers","status":"implemented","additivity":"not_additive_over_time"},
+    {"id":"average_order_value_brl","expression":"SAFE_DIVIDE(delivered_item_sales_brl, delivered_orders)","output":"metrics_business_summary.average_order_value_brl","unit":"BRL/order","status":"implemented","zero_denominator":"NULL"},
+    {"id":"repeat_buyers","expression":"COUNTIF(per_buyer_distinct_delivered_orders >= 2)","output":"metrics_business_summary.repeat_customer_count","unit":"buyers","status":"implemented","entity":"customer_unique_id"},
+    {"id":"repeat_buyer_rate","expression":"SAFE_DIVIDE(repeat_buyers, delivered_buyers)","output":"metrics_business_summary.repeat_customer_rate","unit":"fraction","dashboard_multiplier":100,"status":"implemented","zero_denominator":"NULL"},
+    {"id":"freight_brl","expression":"SUM(freight_value)","output":"metrics_daily_sales.freight_brl","unit":"BRL","status":"implemented","meaning":"customer_freight_charge_not_shipping_cost"},
+    {"id":"margin_brl","expression":"NULL","output":"metrics_business_summary.margin_brl","unit":"BRL","status":"unavailable_missing_cost_data","required_input":"approved_applicable_item_COGS","note_field":"metrics_business_summary.margin_note"}
+  ]
+}

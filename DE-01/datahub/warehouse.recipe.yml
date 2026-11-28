@@ -1,0 +1,23 @@
+# UI recipe; create the named secret in DataHub before using this template.
+# CLI Version 1.6.0.17 belongs in Advanced execution settings, not source.config.
+source:
+  type: postgres
+  config:
+    host_port: warehouse:5432
+    username: warehouse
+    password: ${DE01_WAREHOUSE_PASSWORD}
+    database: warehouse
+    env: PROD
+    schema_pattern:
+      allow:
+        - ^raw_northwind$
+        - ^cdc_northwind$
+        - ^de01_staging$
+        - ^de01_intermediate$
+        - ^de01_marts$
+    include_tables: true
+    include_views: true
+    profiling:
+      enabled: false
+    stateful_ingestion:
+      enabled: true

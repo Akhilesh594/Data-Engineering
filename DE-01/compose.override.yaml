@@ -1,0 +1,65 @@
+services:
+  source:
+    command: [postgres, -c, wal_level=logical, -c, max_replication_slots=4, -c, max_wal_senders=4, -c, max_slot_wal_keep_size=1GB]
+
+  broker:
+    image: docker.redpanda.com/redpandadata/redpanda:v25.1.9
+    restart: unless-stopped
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=512M
+      - --kafka-addr=internal://0.0.0.0:9092
+      - --advertise-kafka-addr=internal://broker:9092
+      - --rpc-addr=0.0.0.0:33145
+      - --advertise-rpc-addr=broker:33145
+    volumes:
+      - cdc_broker_data:/var/lib/redpanda/data
+    healthcheck:
+      test: [CMD-SHELL, 'rpk cluster info -X brokers=localhost:9092 >/dev/null 2>&1']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  debezium:
+    image: quay.io/debezium/connect:3.3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8086:8083"
+    environment:
+      BOOTSTRAP_SERVERS: broker:9092
+      GROUP_ID: de01-connect
+      CONFIG_STORAGE_TOPIC: de01_connect_configs
+      OFFSET_STORAGE_TOPIC: de01_connect_offsets
+      STATUS_STORAGE_TOPIC: de01_connect_statuses
+      CONFIG_STORAGE_REPLICATION_FACTOR: "1"
+      OFFSET_STORAGE_REPLICATION_FACTOR: "1"
+      STATUS_STORAGE_REPLICATION_FACTOR: "1"
+      HEAP_OPTS: -Xms256m -Xmx512m
+      KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      KEY_CONVERTER_SCHEMAS_ENABLE: "false"
+      VALUE_CONVERTER_SCHEMAS_ENABLE: "false"
+    depends_on:
+      source:
+        condition: service_healthy
+      broker:
+        condition: service_healthy
+
+  cdc-sink:
+    build: ./cdc
+    restart: "on-failure:5"
+    environment:
+      WAREHOUSE_DSN: postgresql://warehouse:warehouse_local_only@warehouse:5432/warehouse
+      KAFKA_BOOTSTRAP: broker:9092
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      broker:
+        condition: service_healthy
+      warehouse:
+        condition: service_healthy
+
+volumes:
+  cdc_broker_data:

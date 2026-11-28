@@ -1,0 +1,12 @@
+# UI ingestion: set Advanced > CLI Version to 1.6.0.17 separately.
+# Run Refresh-DataHubArtifacts.ps1 before importing updated artifacts.
+source:
+  type: dbt
+  config:
+    manifest_path: /tmp/de01-dbt/manifest.json
+    catalog_path: /tmp/de01-dbt/catalog.json
+    target_platform: postgres
+    env: PROD
+    convert_urns_to_lowercase: false
+    stateful_ingestion:
+      enabled: true

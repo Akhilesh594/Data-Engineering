@@ -1,0 +1,17 @@
+services:
+  dbt:
+    build: ./dbt
+    profiles: [transform]
+    working_dir: /project
+    environment:
+      DBT_PROFILES_DIR: /project
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      DBT_HOST: warehouse
+      DBT_USER: warehouse
+      DBT_PASSWORD: warehouse_local_only
+      DBT_DATABASE: warehouse
+    volumes:
+      - ./dbt:/project
+    depends_on:
+      warehouse:
+        condition: service_healthy

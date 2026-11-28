@@ -1,0 +1,104 @@
+{
+  "checked_at_utc": "2026-11-17T10:02:23.1834929Z",
+  "inspection_mode": "read_only_dagster_graphql",
+  "manual_integration": {
+    "run_id": "f60e3e56-17a8-4255-84af-1e5d354aaa90",
+    "status": "SUCCESS",
+    "duration_seconds": 670.3842821121216,
+    "start_epoch": 1794842292.617224,
+    "end_epoch": 1794842963.001506,
+    "steps": [
+      {
+        "stepKey": "airbyte_raw",
+        "status": "SUCCESS"
+      },
+      {
+        "stepKey": "olist_staging",
+        "status": "SUCCESS"
+      },
+      {
+        "stepKey": "olist_warehouse",
+        "status": "SUCCESS"
+      },
+      {
+        "stepKey": "olist_history_metrics",
+        "status": "SUCCESS"
+      },
+      {
+        "stepKey": "olist_ml_features",
+        "status": "SUCCESS"
+      }
+    ],
+    "screenshot_label": "Manually launched; Success; 16 Nov 20:48; 0:11:10",
+    "screenshot_library_file_id": "libfile_2767252e4a0c8191b379df91360c5abe",
+    "screenshot_filename": "Google Chrome Appshot 2026-11-17T09-59-39.324Z.jpg",
+    "screenshot_bytes_included_in_pack": false
+  },
+  "automatic_schedule": {
+    "name": "retail_daily_9am_ist",
+    "cron": "0 9 * * *",
+    "timezone": "Asia/Kolkata",
+    "state": "STOPPED",
+    "observed_ticks": [
+      {
+        "timestamp": 1794799800.0,
+        "status": "SUCCESS",
+        "runIds": [
+          "7b890bdf-a6db-47fe-b604-fc8dda05c08a"
+        ]
+      },
+      {
+        "timestamp": 1794713400.0,
+        "status": "SUCCESS",
+        "runIds": [
+          "a69c3ad6-d17f-4d23-b5f5-d0f6c658ef11"
+        ]
+      }
+    ],
+    "linked_run_lookups": [
+      {
+        "run_id": "7b890bdf-a6db-47fe-b604-fc8dda05c08a",
+        "result": "RunNotFoundError"
+      },
+      {
+        "run_id": "a69c3ad6-d17f-4d23-b5f5-d0f6c658ef11",
+        "result": "RunNotFoundError"
+      }
+    ],
+    "assessment": "Configured but stopped. Older successful ticks have missing linked run records; completed scheduled integration not verified."
+  },
+  "daemons": [
+    {
+      "daemonType": "SENSOR",
+      "required": true,
+      "healthy": true
+    },
+    {
+      "daemonType": "BACKFILL",
+      "required": true,
+      "healthy": true
+    },
+    {
+      "daemonType": "SCHEDULER",
+      "required": true,
+      "healthy": true
+    },
+    {
+      "daemonType": "QUEUED_RUN_COORDINATOR",
+      "required": true,
+      "healthy": true
+    },
+    {
+      "daemonType": "ASSET",
+      "required": true,
+      "healthy": true
+    },
+    {
+      "daemonType": "FRESHNESS_DAEMON",
+      "required": true,
+      "healthy": true
+    }
+  ],
+  "mutations_performed": false,
+  "remaining": "Enable normal schedule if desired, preserve the next successful tick and its linked successful five-stage run; do not substitute a manual launch."
+}

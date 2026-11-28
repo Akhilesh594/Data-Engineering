@@ -1,0 +1,78 @@
+name: nexvia-de01
+
+x-db: &db
+  image: postgres:16.6
+  restart: unless-stopped
+  healthcheck:
+    test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+    interval: 5s
+    timeout: 5s
+    retries: 30
+
+services:
+  source:
+    <<: *db
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo_local_only
+      POSTGRES_DB: source
+    volumes:
+      - source_data:/var/lib/postgresql/data
+      - ./sql/source_init.sql:/docker-entrypoint-initdb.d/01-source.sql:ro
+
+  warehouse:
+    <<: *db
+    environment:
+      POSTGRES_USER: warehouse
+      POSTGRES_PASSWORD: warehouse_local_only
+      POSTGRES_DB: warehouse
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - warehouse_data:/var/lib/postgresql/data
+
+  airflow-db:
+    <<: *db
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow_local_only
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_db:/var/lib/postgresql/data
+
+  airflow:
+    build: .
+    restart: unless-stopped
+    command: standalone
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow_local_only@airflow-db:5432/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+      AIRFLOW__CORE__PARALLELISM: "4"
+      AIRFLOW__API__BASE_URL: http://localhost:8085
+      AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://localhost:8080/execution/
+      SOURCE_DSN: postgresql://demo:demo_local_only@source:5432/source
+      WAREHOUSE_DSN: postgresql://warehouse:warehouse_local_only@warehouse:5432/warehouse
+      PYTHONPATH: /opt/airflow/project
+      DE01_PROJECT_DIR: /opt/airflow/project
+    ports:
+      - "127.0.0.1:8085:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - ./:/opt/airflow/project:ro
+      - airflow_home:/opt/airflow
+    depends_on:
+      source:
+        condition: service_healthy
+      warehouse:
+        condition: service_healthy
+      airflow-db:
+        condition: service_healthy
+
+volumes:
+  source_data:
+  warehouse_data:
+  airflow_db:
+  airflow_home:

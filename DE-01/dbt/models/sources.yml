@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: northwind_cdc
+    schema: cdc_northwind
+    description: Live JSONB mirror maintained by the Debezium consumer.
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_details

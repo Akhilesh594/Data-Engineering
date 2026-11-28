@@ -1,0 +1,262 @@
+{
+  "description": "Sanitized extract of actual local dbt run_results.json; compiled SQL, connection details and raw logs omitted.",
+  "source_file": "evidence/dbt-20261125-115245/run_results.json",
+  "metadata": {
+    "dbt_version": "1.9.8",
+    "generated_at": "2026-11-25T06:22:45.124799Z",
+    "invocation_id": "696f38dd-9b89-49ee-a642-245cd8647b3b"
+  },
+  "elapsed_time": 4.783589124679565,
+  "status_counts": [
+    {
+      "status": "pass",
+      "count": 30
+    },
+    {
+      "status": "success",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "unique_id": "operation.de01_northwind.de01_northwind-on-run-start-0",
+      "status": "success",
+      "execution_time": 0.043699,
+      "failures": 0
+    },
+    {
+      "unique_id": "model.de01_northwind.stg_customers",
+      "status": "success",
+      "execution_time": 0.23067975044250488,
+      "failures": null
+    },
+    {
+      "unique_id": "model.de01_northwind.stg_order_details",
+      "status": "success",
+      "execution_time": 0.0831766128540039,
+      "failures": null
+    },
+    {
+      "unique_id": "model.de01_northwind.stg_orders",
+      "status": "success",
+      "execution_time": 0.053528547286987305,
+      "failures": null
+    },
+    {
+      "unique_id": "model.de01_northwind.stg_products",
+      "status": "success",
+      "execution_time": 0.05550336837768555,
+      "failures": null
+    },
+    {
+      "unique_id": "test.de01_northwind.raw_tables_nonempty",
+      "status": "pass",
+      "execution_time": 0.04624772071838379,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_stg_customers_company_name.2351098ab7",
+      "status": "pass",
+      "execution_time": 0.057791709899902344,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_stg_customers_customer_id.e2cfb1f9aa",
+      "status": "pass",
+      "execution_time": 0.07396245002746582,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.unique_stg_customers_customer_id.c7614daada",
+      "status": "pass",
+      "execution_time": 0.0983743667602539,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_stg_order_details_order_item_key.cb9c33aaf2",
+      "status": "pass",
+      "execution_time": 0.09015750885009766,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.unique_stg_order_details_order_item_key.4a21c7ba84",
+      "status": "pass",
+      "execution_time": 0.2567751407623291,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.valid_order_lines",
+      "status": "pass",
+      "execution_time": 0.07881617546081543,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_stg_orders_order_date.2177a3e8bb",
+      "status": "pass",
+      "execution_time": 0.10273885726928711,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_stg_orders_order_id.81cfe2fe64",
+      "status": "pass",
+      "execution_time": 0.16317510604858398,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.relationships_stg_order_details_order_id__order_id__ref_stg_orders_.9d9f882056",
+      "status": "pass",
+      "execution_time": 0.15369343757629395,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500",
+      "status": "pass",
+      "execution_time": 0.05253434181213379,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.unique_stg_orders_order_id.e3b841c71a",
+      "status": "pass",
+      "execution_time": 0.0737905502319336,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_stg_products_product_id.6373b0acf3",
+      "status": "pass",
+      "execution_time": 0.11327505111694336,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_stg_products_product_name.0b59e4b939",
+      "status": "pass",
+      "execution_time": 0.10131955146789551,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.relationships_stg_order_details_product_id__product_id__ref_stg_products_.b3d36b82c2",
+      "status": "pass",
+      "execution_time": 0.10828423500061035,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.unique_stg_products_product_id.7d950a1467",
+      "status": "pass",
+      "execution_time": 0.0928807258605957,
+      "failures": 0
+    },
+    {
+      "unique_id": "model.de01_northwind.int_order_lines",
+      "status": "success",
+      "execution_time": 0.11824154853820801,
+      "failures": null
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_int_order_lines_order_item_key.b0e3927b02",
+      "status": "pass",
+      "execution_time": 0.08582496643066406,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.unique_int_order_lines_order_item_key.206bed0f13",
+      "status": "pass",
+      "execution_time": 0.09010648727416992,
+      "failures": 0
+    },
+    {
+      "unique_id": "model.de01_northwind.fact_sales",
+      "status": "success",
+      "execution_time": 0.29123425483703613,
+      "failures": null
+    },
+    {
+      "unique_id": "test.de01_northwind.fact_matches_current_lines",
+      "status": "pass",
+      "execution_time": 0.09913110733032227,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_fact_sales_net_sales_amount.47810b7240",
+      "status": "pass",
+      "execution_time": 0.13710522651672363,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_fact_sales_order_item_key.a02e6d8ee5",
+      "status": "pass",
+      "execution_time": 0.09150314331054688,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_fact_sales_row_signature.97157a0f39",
+      "status": "pass",
+      "execution_time": 0.08403420448303223,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.unique_fact_sales_order_item_key.21bd3911b0",
+      "status": "pass",
+      "execution_time": 0.09445738792419434,
+      "failures": 0
+    },
+    {
+      "unique_id": "model.de01_northwind.customer_summary",
+      "status": "success",
+      "execution_time": 0.16804742813110352,
+      "failures": null
+    },
+    {
+      "unique_id": "model.de01_northwind.monthly_sales",
+      "status": "success",
+      "execution_time": 0.10124874114990234,
+      "failures": null
+    },
+    {
+      "unique_id": "model.de01_northwind.product_summary",
+      "status": "success",
+      "execution_time": 0.14737749099731445,
+      "failures": null
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_customer_summary_customer_id.a81d32eb67",
+      "status": "pass",
+      "execution_time": 0.07570099830627441,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.unique_customer_summary_customer_id.2fb01e9693",
+      "status": "pass",
+      "execution_time": 0.0691983699798584,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.monthly_total_matches_fact",
+      "status": "pass",
+      "execution_time": 0.0609738826751709,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_monthly_sales_sales_month.01a1b95108",
+      "status": "pass",
+      "execution_time": 0.06894755363464355,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.unique_monthly_sales_sales_month.437d0b0c28",
+      "status": "pass",
+      "execution_time": 0.08300256729125977,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.not_null_product_summary_product_id.3fef34a402",
+      "status": "pass",
+      "execution_time": 0.06914401054382324,
+      "failures": 0
+    },
+    {
+      "unique_id": "test.de01_northwind.unique_product_summary_product_id.32c0cbd134",
+      "status": "pass",
+      "execution_time": 0.08202028274536133,
+      "failures": 0
+    }
+  ]
+}

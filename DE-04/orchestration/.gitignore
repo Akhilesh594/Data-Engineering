@@ -1,0 +1,5 @@
+.dagster_home/
+evidence/
+__pycache__/
+.env
+*.json

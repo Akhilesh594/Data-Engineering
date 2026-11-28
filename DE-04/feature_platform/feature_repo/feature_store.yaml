@@ -1,0 +1,12 @@
+project: olist_ml
+provider: local
+registry: data/registry.db
+offline_store:
+  type: bigquery
+  project_id: retail-data-platform-514710
+  billing_project_id: retail-data-platform-514710
+  dataset: olist_feast_work
+  location: US
+online_store:
+  type: sqlite
+  path: data/online_store.db

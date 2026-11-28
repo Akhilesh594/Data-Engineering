@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+logs/
+evidence/*.json
+
+alert_settings.local.json
+dbt/target/
+.venv-datahub/

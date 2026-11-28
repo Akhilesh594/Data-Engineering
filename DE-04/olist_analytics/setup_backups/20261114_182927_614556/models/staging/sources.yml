@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: olist
+    database: retail-data-platform-514710
+    schema: olist_raw
+    tables:
+      - name: orders

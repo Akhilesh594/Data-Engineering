@@ -1,0 +1,72 @@
+version: 2
+models:
+  - name: stg_customers
+    description: One current Northwind customer with typed/cleaned attributes.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: company_name
+        tests: [not_null]
+  - name: stg_products
+    description: One current product; current catalog price is not historical sales price.
+    columns:
+      - name: product_id
+        tests: [not_null, unique]
+      - name: product_name
+        tests: [not_null]
+  - name: stg_orders
+    description: One order, with Debezium epoch-day dates converted to SQL dates.
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: order_date
+        tests: [not_null]
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+  - name: stg_order_details
+    description: One (order_id, product_id) line; discount is a fraction from 0 to 1.
+    columns:
+      - name: order_item_key
+        tests: [not_null, unique]
+      - name: order_id
+        tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: product_id
+        tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+  - name: int_order_lines
+    description: Order lines joined to order headers; calculates sales after discount.
+    columns:
+      - name: order_item_key
+        tests: [not_null, unique]
+  - name: fact_sales
+    description: Incremental order-line fact; inserts/updates by content signature, deletes by anti-join.
+    columns:
+      - name: order_item_key
+        tests: [not_null, unique]
+      - name: row_signature
+        tests: [not_null]
+      - name: net_sales_amount
+        tests: [not_null]
+  - name: customer_summary
+    description: One row per current customer, including those with zero sales.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+  - name: product_summary
+    description: One row per current product, including those with zero sales.
+    columns:
+      - name: product_id
+        tests: [not_null, unique]
+  - name: monthly_sales
+    description: One row per order month; item sales net of discounts, excluding freight and taxes.
+    columns:
+      - name: sales_month
+        tests: [not_null, unique]

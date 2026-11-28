@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "collected_at_utc": "2026-11-17T09:56:51.8508562Z",
+  "dagster_run_id": "f60e3e56-17a8-4255-84af-1e5d354aaa90",
+  "provenance": "Allowlisted aggregate fields from saved per-run dbt and Feast artifacts; no execution performed by collector.",
+  "observed_artifact_status": "passed",
+  "model_build_executions": 22.0,
+  "sql_test_executions": 84.0,
+  "unique_sql_test_ids": 78,
+  "phases": [
+    {
+      "phase": "staging",
+      "generated_at": "2026-11-16T15:20:07.037141Z",
+      "elapsed_seconds": 94.32334685325623,
+      "model_builds": 9,
+      "test_executions": 31,
+      "status_counts": [
+        {
+          "status": "pass",
+          "count": 31
+        },
+        {
+          "status": "success",
+          "count": 9
+        }
+      ],
+      "observed_artifact_pass": true,
+      "input_sha256": "D071CE7BBB0F0B0B6B08BFE3AC08C74C7F038166433215D4A358D6D684C34A79"
+    },
+    {
+      "phase": "warehouse",
+      "generated_at": "2026-11-16T15:21:31.176858Z",
+      "elapsed_seconds": 70.58582615852356,
+      "model_builds": 5,
+      "test_executions": 22,
+      "status_counts": [
+        {
+          "status": "pass",
+          "count": 22
+        },
+        {
+          "status": "success",
+          "count": 5
+        }
+      ],
+      "observed_artifact_pass": true,
+      "input_sha256": "C112DC194CF95B01DE4DD9AB000A6D4A227283BE81E542F5EF43B5D9ECE720DA"
+    },
+    {
+      "phase": "history_metrics",
+      "generated_at": "2026-11-16T15:23:06.395653Z",
+      "elapsed_seconds": 83.90088987350464,
+      "model_builds": 5,
+      "test_executions": 18,
+      "status_counts": [
+        {
+          "status": "pass",
+          "count": 18
+        },
+        {
+          "status": "success",
+          "count": 5
+        }
+      ],
+      "observed_artifact_pass": true,
+      "input_sha256": "96C38EEC4EE56DF6906C20C6BF62D746033D3452C8A9B75AF1A121565ACCC561"
+    },
+    {
+      "phase": "ml_features",
+      "generated_at": "2026-11-16T15:24:25.762057Z",
+      "elapsed_seconds": 66.33125376701355,
+      "model_builds": 3,
+      "test_executions": 13,
+      "status_counts": [
+        {
+          "status": "pass",
+          "count": 13
+        },
+        {
+          "status": "success",
+          "count": 3
+        }
+      ],
+      "observed_artifact_pass": true,
+      "input_sha256": "34B5F5AB5E38A6F372EEDAF6A65EF25E78EC4869BB7481C11C062FCA9D467B66"
+    }
+  ],
+  "feast": {
+    "status": "passed",
+    "mode": "historical_archive_demo",
+    "version": "0.68.0",
+    "started_at": "2026-11-16T20:55:08.912758+05:30",
+    "finished_at": "2026-11-16T20:59:21.245153+05:30",
+    "total_seconds": 252.33161759999348,
+    "input_sha256": "7A8FA1758963D302EEE003BFD6F39BCEC5267C5E963195D150396111DEA8E821",
+    "entities": [
+      {
+        "entity": "customer",
+        "status": "passed",
+        "feature_rows": 905254,
+        "distinct_entities": 95420,
+        "monthly_cutoffs": 25,
+        "earliest_feature_timestamp": "2016-10-01 03:00:00+00:00",
+        "latest_feature_timestamp": "2018-10-01 03:00:00+00:00",
+        "partitioned": false,
+        "historical_values": true,
+        "before_first_snapshot": true,
+        "prior_snapshot_values": true,
+        "archive_online_values": true,
+        "original_timestamps_preserved": true,
+        "historical_lookup_seconds": 22.766803600010462,
+        "materialize_seconds": 85.05880040000193,
+        "online_lookup_seconds": 0.04201549998833798
+      },
+      {
+        "entity": "product",
+        "status": "passed",
+        "feature_rows": 341831,
+        "distinct_entities": 32951,
+        "monthly_cutoffs": 25,
+        "earliest_feature_timestamp": "2016-10-01 03:00:00+00:00",
+        "latest_feature_timestamp": "2018-10-01 03:00:00+00:00",
+        "partitioned": false,
+        "historical_values": true,
+        "before_first_snapshot": true,
+        "prior_snapshot_values": true,
+        "archive_online_values": true,
+        "original_timestamps_preserved": true,
+        "historical_lookup_seconds": 23.283041399990907,
+        "materialize_seconds": 25.5741163000057,
+        "online_lookup_seconds": 0.015721899981144816
+      }
+    ]
+  },
+  "not_verified_by_collector": [
+    "current service health",
+    "current BigQuery contents",
+    "how the run was triggered",
+    "Dagster overall run status",
+    "fresh standalone unit tests",
+    "dashboard rendering",
+    "clean-machine reproduction"
+  ]
+}
