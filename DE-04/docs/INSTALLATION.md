@@ -101,7 +101,18 @@ Record the new connection ID. The working original has a connection constant in 
 
 Use a persistent local Metabase installation compatible with the demonstrated v0.65 API. Its container listens on port 3000; the working host UI uses port 3001. Preserve its application database. H2 is suitable for a local demonstration; production migration to a supported external application database is separate work.
 
-Create a BigQuery connection with the correct project, billing project, and dataset `olist_analytics`. Do not assume its Metabase connection ID is always 2. Run the included original dashboard builder with `--plan` first, then with `--database-id YOUR_ACTUAL_ID` after the warehouse is built. The original builder prompts privately for Metabase credentials. Dashboard creation is not part of Dagster's fifth asset.
+Create a BigQuery connection with the correct project, billing project, and dataset `olist_analytics`. Do not assume its Metabase connection ID is always 2. To recreate the demonstrated dashboards manually:
+
+1. Connect Metabase to the BigQuery dataset olist_analytics.
+2. Create questions using the metric definitions in
+   docs/METRIC_DEFINITIONS.md.
+3. Arrange the questions into two dashboards:
+   Sales Overview and Marketplace Breakdown.
+4. Compare the layouts with the screenshots in evidence/Screenshots/.
+
+The dashboards are stored in Metabase's application database.
+Screenshots are included in the repository; an automated dashboard
+creation script is not included.
 
 ## 7. Validate, build, and document
 
